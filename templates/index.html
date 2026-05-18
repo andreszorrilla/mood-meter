@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Mood Meter - Reconocimiento Óptico de Marcas</title>
+
+  <link rel="stylesheet" href="/static/css/style.css">
+
+  <script>
+    var Module = {
+      onRuntimeInitialized() {
+        window.cvReady = true;
+        window.dispatchEvent(new Event("opencv-ready"));
+      }
+    };
+  </script>
+
+  <script async src="https://docs.opencv.org/4.x/opencv.js"></script>
+</head>
+
+<body>
+
+  <h1>Mood Meter - Reconocimiento Óptico de Marcas</h1>
+
+  <div class="wrapper">
+
+    <div class="panel">
+      <video id="video" width="640" height="480" autoplay playsinline></video>
+
+      <canvas id="canvas" width="640" height="480" style="display:none;"></canvas>
+
+      <canvas id="overlay" width="640" height="480"></canvas>
+    </div>
+
+    <canvas id="processedCanvas" width="640" height="480"></canvas>
+
+  </div>
+
+  <br>
+
+  <button id="captureBtn">Tomar Foto</button>
+
+  <h2>Resultado JSON</h2>
+  <pre id="result"></pre>
+
+  <script src="/static/js/border_detector.js"></script>
+
+</body>
+</html>
